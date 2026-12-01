@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.sumedh.urlshortner.DTO.URLRequstDTO;
 import com.sumedh.urlshortner.DTO.URLResponseDTO;
 import com.sumedh.urlshortner.entity.URL;
+import com.sumedh.urlshortner.exception.UrlNotFoundException;
 import com.sumedh.urlshortner.helper.ShortCodeGenerator;
 import com.sumedh.urlshortner.repository.UrlRepository;
 
@@ -67,9 +68,10 @@ public class UrlService {
 		return new URLResponseDTO(savedUrl); 
 	}
 	
-	public Optional<String> getOriginalUrl(String shortCode) {
+	public String  getOriginalUrl(String shortCode) {
 	    return urlRepository.findByShortCode(shortCode)
-	            .map(URL::getOriginalUrl);
+	            .map(URL::getOriginalUrl)
+	            .orElseThrow(() -> new UrlNotFoundException("Short URL not found"));
 	}
 
 	public String getUniqueShortCode() {

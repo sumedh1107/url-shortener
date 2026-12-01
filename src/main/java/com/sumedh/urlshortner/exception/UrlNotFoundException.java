@@ -1,5 +1,7 @@
 package com.sumedh.urlshortner.exception;
 
-public class UrlNotFoundException {
-
+public class UrlNotFoundException extends RuntimeException  {
+	public UrlNotFoundException(String message) {
+        super(message);
+    }
 }
