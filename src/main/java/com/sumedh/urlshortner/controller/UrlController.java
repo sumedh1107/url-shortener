@@ -43,9 +43,9 @@ public class UrlController {
 	
 	@PostMapping(value = "/urls", consumes =  MediaType.APPLICATION_JSON_VALUE)
 	public String publishURL(@Valid @RequestBody  URLRequstDTO url) {
-		//String url1 = url.setOriginalUrl();
+		 
 		return urlService.publishURL(url.getOriginalUrl());
-		//return url.getOriginalUrl();
+		 
 	}
 	@PostMapping(value = "/save", consumes =  MediaType.APPLICATION_JSON_VALUE)
 	public Integer saveURL(@Valid @RequestBody  URLRequstDTO url) {
@@ -60,12 +60,12 @@ public class UrlController {
 	}
 	
 	@GetMapping("/urls/id/{id}")
-	public ResponseEntity<URLResponseDTO> getURLById(@PathVariable int id) {
+	public URLResponseDTO getURLById(@PathVariable int id) {
 	//	return new  ResponseEntity<>(urlService.getURLByID(id), HttpStatus.OK);
 				 
-		return urlService.getURLByID(id)
-		        .map(ResponseEntity::ok)
-		        .orElseGet(() -> ResponseEntity.notFound().build());
+		return urlService.getURLByID(id);
+//		        .map(ResponseEntity::ok)
+//		        .orElseGet(() -> ResponseEntity.notFound().build());
 	}
 	
 	@GetMapping("/urls/{shortcode}")

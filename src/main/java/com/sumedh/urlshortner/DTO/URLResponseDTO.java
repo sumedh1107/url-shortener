@@ -1,13 +1,20 @@
 package com.sumedh.urlshortner.DTO;
 
-import java.util.Optional;
-
 import com.sumedh.urlshortner.entity.URL;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 public class URLResponseDTO {
 
 	private int id;
-	private String originalUrl;
+	
+	@NotBlank(message = "Original URL cannot be empty")
+	@Pattern(
+	    regexp = "^https?://.+",
+	    message = "URL must start with http:// or https://"
+	)private String originalUrl;
+	
 	private String shortCode;
 	public URLResponseDTO(URL url) {
 		//this.url = url;

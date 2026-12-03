@@ -46,9 +46,11 @@ public class UrlService {
 		return urlEntity.getId();
 	}
 	
-	public Optional<URLResponseDTO> getURLByID(int id) {
+	public URLResponseDTO getURLByID(int id) {
 		 return urlRepository.findById(id)
-				 .map(url -> new URLResponseDTO(url));
+				 .map(url -> new URLResponseDTO(url))
+				 .orElseThrow(() -> new UrlNotFoundException("URL with ID = " + id +" does not found"));
+
 		 
 	}
 	
