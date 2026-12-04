@@ -59,6 +59,21 @@ public class GlobalExceptionHandler {
 		
 	}
 	
-	
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<ApiErrorResponse> handleGenericException(
+	        Exception ex, HttpServletRequest request) {
+
+	    ApiErrorResponse response = new ApiErrorResponse(
+	            Instant.now().toString(),
+	            HttpStatus.INTERNAL_SERVER_ERROR.value(),
+	            HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
+	            "An unexpected error occurred",
+	            request.getRequestURI()
+	    );
+
+	    return ResponseEntity
+	            .status(HttpStatus.INTERNAL_SERVER_ERROR)
+	            .body(response);
+	}
 	
 }

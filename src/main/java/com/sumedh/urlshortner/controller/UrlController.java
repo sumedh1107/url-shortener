@@ -79,5 +79,5 @@ public class UrlController {
 	    return ResponseEntity.status(HttpStatus.FOUND)
 	            .location(URI.create(originalUrl))
 	            .build();
-	}
+	} 
 }
