@@ -71,11 +71,7 @@ public class UrlController {
 	@GetMapping("/urls/{shortcode}")
 	public ResponseEntity<Void>  getURLByShortCode(@PathVariable String shortcode) {
 	     String  originalUrl = urlService.getOriginalUrl(shortcode);
-
-	    if (originalUrl.isEmpty()) {
-	        return ResponseEntity.notFound().build();
-	    }
-
+  
 	    return ResponseEntity.status(HttpStatus.FOUND)
 	            .location(URI.create(originalUrl))
 	            .build();

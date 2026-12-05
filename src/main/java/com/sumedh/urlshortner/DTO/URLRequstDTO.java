@@ -9,11 +9,11 @@ import jakarta.validation.constraints.Pattern;
 
 public class URLRequstDTO {
 	
-	@NotNull  @NotEmpty 
-	 @Pattern(
-		        regexp = "^https://([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(/.*)?$",
-		        message = "Must be a valid website URL starting with https://"
-		    )
+	@NotBlank(message = "Original URL cannot be blank")
+	@Pattern(
+	    regexp = "^https?://\\S+$",
+	    message = "URL must start with http:// or https://"
+	)
 	private String originalUrl;
 
 	public String getOriginalUrl() {

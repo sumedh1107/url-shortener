@@ -1,8 +1,5 @@
 package com.sumedh.urlshortner.service;
 
-import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.sumedh.urlshortner.DTO.URLRequstDTO;
@@ -17,15 +14,16 @@ import jakarta.validation.Valid;
 @Service
 public class UrlService {
 	
-	@Autowired
-	UrlRepository urlRepository;
-	
+	private final UrlRepository urlRepository;
 	private final ShortCodeGenerator shortCodeGenerator;
 	private static final int MAX_ATTEMPTS = 10;
 	
-	public UrlService(ShortCodeGenerator shortCodeGenerator) {
+	public UrlService(ShortCodeGenerator shortCodeGenerator,UrlRepository urlRepository) {
+ 
 		this.shortCodeGenerator = shortCodeGenerator;
+		this.urlRepository = urlRepository;
 	}
+	 
 	
 	public String helloAPI() {
 		return "Get: Hello From SpringBoot APP ";
@@ -36,10 +34,10 @@ public class UrlService {
 	}
 	
 	public String publishURL(String url) {
-		return "Get: Hello "+url+" From SpringBoot APP ";
+		return "Get: Hello  "+url+"  From SpringBoot APP ";
 	}
 	
-	public Integer saveURL(@Valid URLRequstDTO url ) {
+	public Integer saveURL( URLRequstDTO url ) {
 		URL urlEntity = new URL();
 		urlEntity.setOriginalUrl(url.getOriginalUrl());
 		urlRepository.save(urlEntity);
@@ -49,9 +47,7 @@ public class UrlService {
 	public URLResponseDTO getURLByID(int id) {
 		 return urlRepository.findById(id)
 				 .map(url -> new URLResponseDTO(url))
-				 .orElseThrow(() -> new UrlNotFoundException("URL with ID = " + id +" does not found"));
-
-		 
+				 .orElseThrow(() -> new UrlNotFoundException("URL with ID = " + id +" does not found"));  
 	}
 	
 	//return with shortcode

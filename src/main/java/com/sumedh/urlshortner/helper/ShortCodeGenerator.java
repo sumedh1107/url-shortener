@@ -6,15 +6,10 @@ import com.sumedh.urlshortner.repository.UrlRepository;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ShortCodeGenerator {
-
-    private final UrlRepository urlRepository; 
+public class ShortCodeGenerator { 
     
 	String ALL_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-    ShortCodeGenerator(UrlRepository urlRepository) {
-        this.urlRepository = urlRepository;
-    }
 	public String shortCodeGenerator(int length) { 
 		
 		SecureRandom secureRandom = new SecureRandom(); 
