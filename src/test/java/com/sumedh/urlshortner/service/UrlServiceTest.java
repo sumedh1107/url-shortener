@@ -145,4 +145,23 @@ class UrlServiceTest {
 	    	    () -> urlService.saveURLWithShortCode(request)
 	    	);
 	}
+	
+	@Test
+	void shouldThrowExceptionWhenUrlIdDoesNotExist() {
+
+	    // Arrange
+	    Mockito.when(urlRepository.findById(999))
+	           .thenReturn(Optional.empty());
+
+	    // Act & Assert
+	    UrlNotFoundException exception = assertThrows(
+	        UrlNotFoundException.class,
+	        () -> urlService.getURLByID(999)
+	    );
+
+	    assertEquals(
+	        "URL with ID = 999 does not found",
+	        exception.getMessage()
+	    );
+	}
 }
