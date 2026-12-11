@@ -1,6 +1,6 @@
-# url-shortener
-Backend Java related Skills Demonstration 
 # URL Shortener
+
+Backend Java related Skills Demonstration 
 
 A RESTful URL Shortening application built using Java and Spring Boot. This project demonstrates backend development concepts including REST APIs, dependency injection, Spring Data JPA, database persistence, input validation, exception handling and automated testing.
 
