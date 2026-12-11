@@ -14,7 +14,7 @@ public class URL {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	
-	public String originalUrl;
+	private String originalUrl;
 	
 	public void setShortCode(String shortCode) {
 		this.shortCode = shortCode;

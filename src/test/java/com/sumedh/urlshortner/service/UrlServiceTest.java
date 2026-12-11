@@ -1,6 +1,9 @@
 package com.sumedh.urlshortner.service;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
@@ -163,5 +166,25 @@ class UrlServiceTest {
 	        "URL with ID = 999 does not found",
 	        exception.getMessage()
 	    );
+	}
+	
+	@Test
+	void shouldReturnUrlWhenIdExists() {
+	    // Arrange
+	    URL url = new URL();
+	    url.setOriginalUrl("https://www.google.com");
+	    url.setShortCode("abc1234");
+
+	    when(urlRepository.findById(1)).thenReturn(Optional.of(url));
+
+	    // Act
+	    URLResponseDTO response = urlService.getURLByID(1);
+
+	    // Assert
+	    assertNotNull(response);
+	    assertEquals("https://www.google.com", response.getOriginalUrl());
+	    assertEquals("abc1234", response.getShortCode());
+
+	    verify(urlRepository, times(1)).findById(1);
 	}
 }

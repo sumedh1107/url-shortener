@@ -7,9 +7,7 @@ import org.junit.jupiter.api.Test;
 class ShortCodeGeneratorTest {
 
 	private final ShortCodeGenerator generator =
-            new ShortCodeGenerator();
-
-	String shortCode = generator.shortCodeGenerator(7);
+            new ShortCodeGenerator(); 
 	
 	@Test
 	void shouldGenerateSevenCharacterShortCode() {

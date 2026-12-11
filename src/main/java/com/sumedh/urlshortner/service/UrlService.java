@@ -9,7 +9,7 @@ import com.sumedh.urlshortner.exception.UrlNotFoundException;
 import com.sumedh.urlshortner.helper.ShortCodeGenerator;
 import com.sumedh.urlshortner.repository.UrlRepository;
 
-import jakarta.validation.Valid;
+ 
 
 @Service
 public class UrlService {
@@ -51,7 +51,7 @@ public class UrlService {
 	}
 	
 	//return with shortcode
-	public  URLResponseDTO  saveURLWithShortCode(@Valid URLRequstDTO url ) {
+	public  URLResponseDTO  saveURLWithShortCode(URLRequstDTO url ) {
 		URL urlEntity = new URL();
 		String shortCode = shortCodeGenerator.shortCodeGenerator(7); 
 		if (urlRepository.existsByShortCode(shortCode)) {

@@ -2,7 +2,6 @@ package com.sumedh.urlshortner.helper;
 
 import java.security.SecureRandom;
 
-import com.sumedh.urlshortner.repository.UrlRepository;
 import org.springframework.stereotype.Component;
 
 @Component
